@@ -141,7 +141,7 @@ extension ExtraAppsStore {
             [xhsLegacyBypassMarkerRelative, xhsRepresentationRelative],
             ["Library/Preferences/com.xingin.discover.plist", xhsRepresentationRelative],
         ]
-        guard let container = WCAppContainerFind("liquidglasshelper.container.xhs.v4", groups, nil) else {
+        guard let container = WCAppContainerFind("glasstweaker.container.xhs.v4", groups, nil) else {
             return nil
         }
         let json = container + "/" + xhsRepresentationRelative

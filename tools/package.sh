@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Package LiquidGlassHelper (liquid_tweaker) IPAs:
+# Package GlassTweaker (glass tweaker) IPAs:
 #   1. <名称>-<ver>.ipa             ad-hoc signed, for AltStore / SideStore / Impactor / Sideloadly / LiveContainer
 #   2. <名称>-<ver>-TrollStore.tipa ad-hoc signed with application-identifier, for TrollStore / TrollStore Lite
 #   3. <名称>-<ver>-signed.ipa      optional, copy of an Apple Development / Distribution signed .app
 set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-UNSIGNED_APP=${1:-build/Build/Products/Release-iphoneos/LiquidGlassHelper.app}
+UNSIGNED_APP=${1:-build/Build/Products/Release-iphoneos/GlassTweaker.app}
 SIGNED_APP=${2:-}
 OUT_DIR=${OUT_DIR:-$ROOT/dist}
 ENTITLEMENTS="$ROOT/tools/entitlements-trollstore.plist"
@@ -16,11 +16,12 @@ ENTITLEMENTS="$ROOT/tools/entitlements-trollstore.plist"
 APP_NAME=$(basename "$UNSIGNED_APP")
 VERSION=$(plutil -extract CFBundleShortVersionString raw -o - "$UNSIGNED_APP/Info.plist")
 DISPLAY_NAME=$(plutil -extract CFBundleDisplayName raw -o - "$UNSIGNED_APP/Info.plist")
-OUT_BASE="$DISPLAY_NAME-$VERSION"
+SAFE_NAME="${DISPLAY_NAME// /-}"
+OUT_BASE="$SAFE_NAME-$VERSION"
 mkdir -p "$OUT_DIR"
 OUT_DIR=$(cd "$OUT_DIR" && pwd)
 
-TMP=$(mktemp -d "${TMPDIR:-/tmp}/liquidglasshelper-package.XXXXXX")
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/glasstweaker-package.XXXXXX")
 cleanup() { rm -rf "$TMP"; }
 trap cleanup EXIT
 

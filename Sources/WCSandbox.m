@@ -28,7 +28,7 @@ static NSString *WCMD5Hex(NSString *s) {
 #include <objc/message.h>
 #include <objc/runtime.h>
 
-static NSString *const kDefaultGroup = @"group.com.zhosix.glass";
+static NSString *const kDefaultGroup = @"group.com.jack.glasstweaker";
 
 #pragma mark - Entitlements
 
@@ -72,7 +72,7 @@ NSString *WCResolvedAppGroup(void) {
         NSArray<NSString *> *entitled = WCEntitledAppGroups();
         // 优先本工程自己的组（签名工具可能改名），其次任意可用组。
         for (NSString *g in entitled) {
-            if ([g rangeOfString:@"liquidglasshelper" options:NSCaseInsensitiveSearch].location != NSNotFound) {
+            if ([g rangeOfString:@"glasstweaker" options:NSCaseInsensitiveSearch].location != NSNotFound) {
                 [ordered addObject:g];
             }
         }

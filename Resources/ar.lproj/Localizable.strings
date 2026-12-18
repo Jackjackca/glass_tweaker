@@ -1,4 +1,4 @@
-/* ar localization for LiquidGlassHelper */
+/* ar localization for GlassTweaker */
 
 "正在读取状态…" = "جارٍ قراءة الحالة…";
 "账号 %@" = "الحساب %@";
@@ -24,7 +24,7 @@
 "关闭失败" = "فشل التعطيل";
 "已关闭。请彻底退出微信，再重新打开。" = "تم التعطيل. أغلق WeChat تمامًا ثم أعد فتحه.";
 "系统：%@" = "النظام: %@";
-"liquid_tweaker" = "liquid_tweaker";
+"glass tweaker" = "glass tweaker";
 "一键开启微信、QQ 等液态玻璃界面" = "تفعيل واجهة Liquid Glass لتطبيقات مثل WeChat وQQ بضغطة واحدة";
 "重新检测" = "إعادة الفحص";
 "重载缓存" = "إعادة تحميل الذاكرة المؤقتة";

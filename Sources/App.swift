@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct LiquidGlassHelperApp: App {
+struct GlassTweakerApp: App {
     @StateObject private var model = AppModel()
 
     var body: some Scene {

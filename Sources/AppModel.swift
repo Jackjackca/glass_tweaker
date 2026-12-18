@@ -65,8 +65,8 @@ final class AppModel: ObservableObject {
         var itemBase64: String?
     }
 
-    private static let directoryPrefKey = "liquidglasshelper.selectedDirectory"
-    private static let qqAccountPrefKey = "liquidglasshelper.qq.selectedAccount"
+    private static let directoryPrefKey = "glasstweaker.selectedDirectory"
+    private static let qqAccountPrefKey = "glasstweaker.qq.selectedAccount"
 
     init() {
         Self.migrateLegacyPreferences()
@@ -76,7 +76,7 @@ final class AppModel: ObservableObject {
     private static func migrateLegacyPreferences() {
         let defaults = UserDefaults.standard
         let snapshot = defaults.dictionaryRepresentation()
-        let prefixes = [("wcduoglass.", "liquidglasshelper."), ("WCDuoGlass.", "LiquidGlassHelper.")]
+        let prefixes = [("wcduoglass.", "glasstweaker."), ("WCDuoGlass.", "Glasstweaker.")]
         for (oldPrefix, newPrefix) in prefixes {
             for key in snapshot.keys where key.hasPrefix(oldPrefix) {
                 let newKey = newPrefix + key.dropFirst(oldPrefix.count)
@@ -392,7 +392,7 @@ final class AppModel: ObservableObject {
     // MARK: - 开关（开 = 修改，关 = 还原）
 
     private func recordKey(_ key: String, _ dir: String) -> String {
-        "liquidglasshelper.toggle.\(dir).\(key)"
+        "glasstweaker.toggle.\(dir).\(key)"
     }
 
     private func loadRecord(_ key: String, _ dir: String) -> ToggleRecord? {

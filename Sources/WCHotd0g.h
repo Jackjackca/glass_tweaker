@@ -1,6 +1,6 @@
 //
 //  WCHotd0g.h
-//  LiquidGlassHelper · hotd0g 后端
+//  GlassTweaker · hotd0g 后端
 //
 //  只使用 lostfnm/hotd0g 的沙盒逃逸链：
 //    siriactionsd (com.apple.siri.VoiceShortcuts.xpc)

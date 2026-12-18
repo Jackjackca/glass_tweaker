@@ -68,9 +68,9 @@ QQ 9.5.0 的底栏液态玻璃同时依赖两处本地状态：
 - 不存在（新账号或旧版本状态）：在数据区末尾追加一条 key/value，并更新文件头 `actualSize` 与 `.crc` 元数据里的 `m_actualSize`；
 - 每次写入后对数据区 `[4, 4 + actualSize)` 重算 CRC32，写入 `.crc` 的 `m_crcDigest`（偏移 0）与 `m_actualSize`（偏移 28）。
 
-QQ 多账号：扫描 `Documents/<uin>/accountInfo.data`（NSKeyedArchiver）解析昵称，并与 `Documents/mmkv/<uin>_mmkv.UnitedConfig.storage` 配对；`msgListSnapshotUin` 对应账号排最前，其余按资料更新时间排序。界面菜单沿用微信账号切换模式，每个账号独立保存修改前记录（`liquidglasshelper.qq.record.<uin>`）与开关状态。
+QQ 多账号：扫描 `Documents/<uin>/accountInfo.data`（NSKeyedArchiver）解析昵称，并与 `Documents/mmkv/<uin>_mmkv.UnitedConfig.storage` 配对；`msgListSnapshotUin` 对应账号排最前，其余按资料更新时间排序。界面菜单沿用微信账号切换模式，每个账号独立保存修改前记录（`glasstweaker.qq.record.<uin>`）与开关状态。
 
-首次开启前的偏好与 MMKV 原值记录在 App `NSUserDefaults`（`liquidglasshelper.qq.record.<uin>`）；关闭时恢复原值，若该 key 原本不存在且追加项仍在数据区末尾，则截断回原始大小并重算 CRC，否则写入 false。
+首次开启前的偏好与 MMKV 原值记录在 App `NSUserDefaults`（`glasstweaker.qq.record.<uin>`）；关闭时恢复原值，若该 key 原本不存在且追加项仍在数据区末尾，则截断回原始大小并重算 CRC，否则写入 false。
 
 ## 其他应用配置
 

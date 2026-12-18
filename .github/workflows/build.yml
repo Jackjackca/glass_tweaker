@@ -30,8 +30,8 @@ jobs:
       - name: Build unsigned app
         run: |
           xcodebuild \
-            -project LiquidGlassHelper.xcodeproj \
-            -scheme LiquidGlassHelper \
+            -project GlassTweaker.xcodeproj \
+            -scheme GlassTweaker \
             -sdk iphoneos \
             -configuration Release \
             -destination 'generic/platform=iOS' \
@@ -42,14 +42,14 @@ jobs:
       - name: Package IPA
         run: |
           chmod +x tools/package.sh
-          bash tools/package.sh build/Build/Products/Release-iphoneos/LiquidGlassHelper.app
+          bash tools/package.sh build/Build/Products/Release-iphoneos/GlassTweaker.app
           shasum -a 256 dist/* > dist/SHA256SUMS.txt
           ls -lh dist
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LiquidGlassHelper-ipa
+          name: GlassTweaker-ipa
           path: dist/*
           if-no-files-found: error
 

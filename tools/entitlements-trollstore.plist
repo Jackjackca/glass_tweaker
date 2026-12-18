@@ -6,8 +6,8 @@
 	     off a caller whose application-identifier is missing or does not name
 	     the installed bundle ID. -->
 	<key>application-identifier</key>
-	<string>GLASSHELP0.com.zhosix.glass</string>
+	<string>GLASSTWK00.com.jack.glasstweaker</string>
 	<key>com.apple.security.application-groups</key>
-	<array><string>group.com.zhosix.glass</string></array>
+	<array><string>group.com.jack.glasstweaker</string></array>
 	</dict>
 </plist>

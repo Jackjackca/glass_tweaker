@@ -197,7 +197,7 @@ private extension ExtraAppsStore {
     ]
 
     static func weiboContext() -> String? {
-        return container("liquidglasshelper.container.weibo", [["Library/Preferences/com.sina.weibo.plist"]])
+        return container("glasstweaker.container.weibo", [["Library/Preferences/com.sina.weibo.plist"]])
     }
 
     static func weiboABFiles(_ prefsDir: String) -> [String] {
@@ -331,7 +331,7 @@ private extension ExtraAppsStore {
 
     static func taobaoContext() -> (container: String, orangeDir: String)? {
         let groups = [["Library/Preferences/com.taobao.taobao4iphone.plist", "Documents/orange_storage"]]
-        guard let container = container("liquidglasshelper.container.taobao", groups) else { return nil }
+        guard let container = container("glasstweaker.container.taobao", groups) else { return nil }
         return (container, container + "/Documents/orange_storage")
     }
 

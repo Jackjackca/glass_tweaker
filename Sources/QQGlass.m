@@ -17,8 +17,8 @@ static NSString *const kQQPrefsRelative = @"Library/Preferences/com.tencent.mqq.
 static NSString *const kQQPrefPrefix = @"qq_liquid_glass_enabled_";
 static NSString *const kQQGrayKey = @"qq_liquid_glass_enabled_key_switch";
 static NSString *const kQQMMKVDirRelative = @"Documents/mmkv";
-static NSString *const kQQContainerCacheKey = @"liquidglasshelper.qq.container";
-static NSString *const kQQRecordPrefix = @"liquidglasshelper.qq.record.";
+static NSString *const kQQContainerCacheKey = @"glasstweaker.qq.container";
+static NSString *const kQQRecordPrefix = @"glasstweaker.qq.record.";
 
 #pragma mark - 基础编码
 

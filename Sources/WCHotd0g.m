@@ -1,6 +1,6 @@
 //
 //  WCHotd0g.m
-//  LiquidGlassHelper · hotd0g 后端
+//  GlassTweaker · hotd0g 后端
 //
 //  改编自：
 //    lostfnm/hotd0g — Hotd0gShim.m（GPL-3.0），© 2026 Simon Münch
@@ -119,7 +119,7 @@ static BOOL HDIsSupportedPath(NSString *canonical)
 static atomic_int gHDAvailable = 0;      // 0 未知 / 1 可用 / -1 上次失败
 static atomic_int gHDFailureCode = 0;    // 0 无 / 1 XPC 连接 / 2 缺 FileProvider 载体
 static CFAbsoluteTime gHDLastFailure = 0;
-static NSString *const kHDCarrierPrefsKey = @"LiquidGlassHelper.carrierBookmark.v1";
+static NSString *const kHDCarrierPrefsKey = @"glasstweaker.carrierBookmark.v1";
 
 #if TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR
 
@@ -758,7 +758,7 @@ static BOOL HDTryInternalFileCarrier(NSData **outBM, NSString **outBlob)
     [fm createDirectoryAtPath:docs withIntermediateDirectories:YES attributes:nil error:nil];
     NSString *path = [docs stringByAppendingPathComponent:@"载体.txt"];
     if (![fm fileExistsAtPath:path]) {
-        NSString *text = [NSString stringWithFormat:@"LiquidGlassHelper carrier %@\n", NSUUID.UUID.UUIDString];
+        NSString *text = [NSString stringWithFormat:@"Glasstweaker carrier %@\n", NSUUID.UUID.UUIDString];
         [text writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil];
     }
     if ([fm fileExistsAtPath:path] && HDExtractCarrier(path, outBM, outBlob)) return YES;

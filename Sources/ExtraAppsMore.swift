@@ -135,8 +135,8 @@ extension ExtraAppsStore {
 
     static func biliLocate() -> (container: String, bundleID: String)? {
         let targets: [(String, String, String)] = [
-            ("tv.danmaku.bilianime", "liquidglasshelper.container.bili", "Library/Preferences/tv.danmaku.bilianime.plist"),
-            ("com.bilibili.inter", "liquidglasshelper.container.biliintl", "Library/Preferences/com.bilibili.inter.plist"),
+            ("tv.danmaku.bilianime", "glasstweaker.container.bili", "Library/Preferences/tv.danmaku.bilianime.plist"),
+            ("com.bilibili.inter", "glasstweaker.container.biliintl", "Library/Preferences/com.bilibili.inter.plist"),
         ]
         for (bundleID, cacheKey, prefs) in targets {
             let groups = [["Library/Preferences/dd_core_data.plist", prefs]]
@@ -300,7 +300,7 @@ extension ExtraAppsStore {
 
 extension ExtraAppsStore {
     static let dpBundleID = "com.dianping.dpscope"
-    static let dpCacheKey = "liquidglasshelper.container.dp"
+    static let dpCacheKey = "glasstweaker.container.dp"
     static let dpHaloRel = "Documents/com.cipstorage.archiver/public/dp_halo_config_storage/com.tumblr.TMDiskCache./Halo_cip_key_newparam"
     static let dpBackupName = "Halo_backup_original.bplist"
     static let dpBackupMeta = "backup_meta.plist"

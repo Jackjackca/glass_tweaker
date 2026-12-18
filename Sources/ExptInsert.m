@@ -421,7 +421,7 @@ static NSString *ProbePairs(NSData *data, NSUInteger start, NSUInteger maxPairs)
 + (BOOL)validateContainer:(NSData *)data {
     NSString *error = nil;
     BOOL ok = ParseContainer(data, nil, nil, NULL, &error);
-    if (!ok) NSLog(@"[LiquidGlassHelper] 容器校验失败：%@", error);
+    if (!ok) NSLog(@"[GlassTweaker] 容器校验失败：%@", error);
     return ok;
 }
 

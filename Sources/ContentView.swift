@@ -21,7 +21,7 @@ struct ContentView: View {
             .refreshable {
                 await model.bootstrap(force: true)
             }
-            .navigationTitle("Liquid Tweaker")
+            .navigationTitle("glass tweaker")
             .fileImporter(
                 isPresented: $showFolderPicker,
                 allowedContentTypes: [.folder],
