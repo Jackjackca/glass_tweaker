@@ -384,7 +384,7 @@ struct ContentView: View {
                 Text(L("版本"))
             }
         } footer: {
-            Text("Copyright © 2026 zhosix")
+            Text(L("永远开心"))
         }
     }
 
@@ -467,7 +467,7 @@ private struct GuideView: View {
             }
 
             Section {
-                Text(L("仅修改应用本地实验/灰度配置，不会修改安装包。QQ 需标准模式与默认主题；官方小红书需 iOS 27.1+（注入 XHSLiquid 插件则不限）；部分应用需保持最新版本并在退出后生效。"))
+                Text(L("仅修改应用本地实验/灰度配置，不会修改安装包。QQ 需标准模式与默认主题；小红书需 iOS 27.1 及以上；部分应用需保持最新版本并在退出后生效。"))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

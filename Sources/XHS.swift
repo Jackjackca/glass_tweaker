@@ -119,26 +119,15 @@ extension ExtraAppsStore {
         "iPhone19,7": "iPhone 18 Pro Max",
     ]
 
-    private static let xhsLiquidMarkerRelative = "Library/Preferences/com.zhosix.xhsliquid.plist"
-    private static let xhsLegacyBypassMarkerRelative = "Library/Preferences/com.zhosix.xhsbypass.plist"
-
     private struct XHSPaths {
         let container: String
         let json: String
         let mmkv: String
         let crc: String
-        let patched: Bool
-        let pluginPatched: Bool
-        let pluginMarkerPresent: Bool
-        let pluginPatchedCount: Int
-        let pluginExpectedCount: Int
     }
 
     private static func xhsPaths() -> XHSPaths? {
-        // 仅识别官方小红书或注入了 XHSLiquid 插件的变体（按插件标记定位，不针对特定克隆包名）。
         let groups: [[String]] = [
-            [xhsLiquidMarkerRelative, xhsRepresentationRelative],
-            [xhsLegacyBypassMarkerRelative, xhsRepresentationRelative],
             ["Library/Preferences/com.xingin.discover.plist", xhsRepresentationRelative],
         ]
         guard let container = WCAppContainerFind("glasstweaker.container.xhs.v4", groups, nil) else {
@@ -147,25 +136,6 @@ extension ExtraAppsStore {
         let json = container + "/" + xhsRepresentationRelative
         let special = container + "/" + xhsSpecialRelative
         let known = special + "/c79ecfc23ec6bfdefa17a0faa8d3e7aa"
-        var pluginMarkerPresent = false
-        var pluginComplete = false
-        var pluginPatchedCount = 0
-        var pluginExpectedCount = 0
-        let markerPath = [xhsLiquidMarkerRelative, xhsLegacyBypassMarkerRelative]
-            .map { container + "/" + $0 }
-            .first { xhsFileExists($0) } ?? (container + "/" + xhsLiquidMarkerRelative)
-        if let markerData = xhsReadFile(markerPath),
-           let marker = try? PropertyListSerialization.propertyList(
-               from: markerData, options: [], format: nil
-           ) as? [String: Any] {
-            pluginMarkerPresent = true
-            pluginPatchedCount = (marker["patched"] as? NSNumber)?.intValue ?? 0
-            pluginExpectedCount = (marker["expected"] as? NSNumber)?.intValue ?? 0
-            let complete = (marker["complete"] as? NSNumber)?.boolValue ?? false
-            pluginComplete = complete && pluginExpectedCount > 0 &&
-                pluginPatchedCount == pluginExpectedCount
-        }
-        let patched = pluginComplete
         var mmkv = known
         if !(xhsFileExists(known) && xhsFileExists(known + ".crc")) {
             if let items = try? FileManager.default.contentsOfDirectory(atPath: special),
@@ -177,17 +147,12 @@ extension ExtraAppsStore {
                 mmkv = special + "/" + name
             }
         }
-        return XHSPaths(container: container, json: json, mmkv: mmkv,
-                        crc: mmkv + ".crc", patched: patched,
-                        pluginPatched: pluginComplete,
-                        pluginMarkerPresent: pluginMarkerPresent,
-                        pluginPatchedCount: pluginPatchedCount,
-                        pluginExpectedCount: pluginExpectedCount)
+        return XHSPaths(container: container, json: json, mmkv: mmkv, crc: mmkv + ".crc")
     }
 
     static func xhsCanApply() -> Bool {
-        guard let paths = xhsPaths() else { return false }
-        return paths.patched || xhsSystemSupported()
+        guard xhsPaths() != nil else { return false }
+        return xhsSystemSupported()
     }
 
     static func xhsSystemSupported() -> Bool {
@@ -304,7 +269,7 @@ extension ExtraAppsStore {
     }
 
     private static func xhsTeardownUnsupportedConfig() {
-        guard let paths = xhsPaths(), !paths.patched,
+        guard let paths = xhsPaths(),
               let data = xhsReadFile(paths.json),
               let text = String(data: data, encoding: .utf8),
               let obj = try? JSONSerialization.jsonObject(with: data) as? NSDictionary else { return }
@@ -324,18 +289,14 @@ extension ExtraAppsStore {
         guard let paths = xhsPaths() else {
             if !xhsSystemSupported() {
                 return ProbeResult(available: false, enabled: false, status: L("需 iOS 27.1+"),
-                                   detail: L("官方小红书 9.58+ 首页/底栏液态玻璃要求 iOS 27.1 及以上。"))
+                                   detail: L("小红书液态玻璃要求 iOS 27.1 及以上。"))
             }
             return ProbeResult(available: false, enabled: false, status: L("未检测到应用"))
         }
-        if !paths.patched && !xhsSystemSupported() {
+        if !xhsSystemSupported() {
             xhsTeardownUnsupportedConfig()
-            if paths.pluginMarkerPresent {
-                return ProbeResult(available: false, enabled: false, status: L("插件未适配"),
-                                   detail: L("检测到小红书绕过插件，但特征码仅命中 %@；请更新插件特征码。", "\(paths.pluginPatchedCount)/\(paths.pluginExpectedCount)"))
-            }
             return ProbeResult(available: false, enabled: false, status: L("需 iOS 27.1+"),
-                               detail: L("官方小红书 9.58+ 首页/底栏液态玻璃要求 iOS 27.1 及以上；注入小红书绕过插件后可在本系统开启。"))
+                               detail: L("小红书液态玻璃要求 iOS 27.1 及以上。"))
         }
         guard let data = xhsReadFile(paths.json),
               let obj = try? JSONSerialization.jsonObject(with: data) as? NSDictionary else {
@@ -357,9 +318,6 @@ extension ExtraAppsStore {
         } else {
             detail += L(" · 未找到 MMKV")
         }
-        if paths.pluginPatched {
-            detail += L(" · 已识别绕过插件 %@", "\(paths.pluginPatchedCount)/\(paths.pluginExpectedCount)")
-        }
         return ProbeResult(available: true, enabled: enabled,
                            status: enabled ? L("已开启") : L("未开启"), detail: detail)
     }
@@ -368,8 +326,8 @@ extension ExtraAppsStore {
         guard let paths = xhsPaths() else {
             throw XHSError.failed(L("未找到小红书配置目录"))
         }
-        guard paths.patched || xhsSystemSupported() else {
-            throw XHSError.failed(L("官方小红书液态玻璃要求 iOS 27.1 及以上，当前系统无法生效。"))
+        guard xhsSystemSupported() else {
+            throw XHSError.failed(L("小红书液态玻璃要求 iOS 27.1 及以上，当前系统无法生效。"))
         }
         guard let originalJSON = xhsReadFile(paths.json),
               let originalKV = xhsReadFile(paths.mmkv),

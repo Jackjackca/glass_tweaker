@@ -170,7 +170,7 @@ enum ExtraAppsStore {
                 return (true, enabled ? L("淘宝已开启。请彻底退出淘宝，再重新打开。") : L("淘宝已关闭。请彻底退出淘宝，再重新打开。"))
             case .xhs:
                 guard xhsCanApply() else {
-                    return (false, L("官方小红书液态玻璃要求 iOS 27.1 及以上；未检测到可用的绕过插件。"))
+                    return (false, L("小红书液态玻璃要求 iOS 27.1 及以上。"))
                 }
                 try xhsApply(enabled)
                 return (true, enabled ? L("小红书已开启。请彻底退出小红书，再重新打开。") : L("小红书已关闭。请彻底退出小红书，再重新打开。"))

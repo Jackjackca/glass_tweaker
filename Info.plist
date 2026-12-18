@@ -10,9 +10,6 @@
 	<array>
 		<string>zh-Hans</string>
 		<string>en</string>
-		<string>vi</string>
-		<string>ar</string>
-		<string>ru</string>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
