@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Package LiquidGlassHelper (液态玻璃助手) IPAs:
+# Package LiquidGlassHelper (liquid_tweaker) IPAs:
 #   1. <名称>-<ver>.ipa             ad-hoc signed, for AltStore / SideStore / Impactor / Sideloadly / LiveContainer
 #   2. <名称>-<ver>-TrollStore.tipa ad-hoc signed with application-identifier, for TrollStore / TrollStore Lite
 #   3. <名称>-<ver>-signed.ipa      optional, copy of an Apple Development / Distribution signed .app

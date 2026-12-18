@@ -78,7 +78,7 @@ struct ContentView: View {
                 .shadow(color: Color.blue.opacity(0.22), radius: 9, y: 4)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(L("液态玻璃助手"))
+                Text(L("liquid_tweaker"))
                     .font(.system(size: 25, weight: .bold, design: .rounded))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)

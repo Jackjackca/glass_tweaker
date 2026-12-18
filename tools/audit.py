@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""液态玻璃助手（LiquidGlassHelper）静态自检（不替代 Xcode 编译）。
+"""liquid_tweaker（LiquidGlassHelper）静态自检（不替代 Xcode 编译）。
 
 检查项：
   1. 已彻底移除 worse_query（源码里不允许再出现调用）；

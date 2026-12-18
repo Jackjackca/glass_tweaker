@@ -24,7 +24,7 @@
 "关闭失败" = "Tắt thất bại";
 "已关闭。请彻底退出微信，再重新打开。" = "Đã tắt. Hãy thoát hẳn WeChat rồi mở lại.";
 "系统：%@" = "Hệ thống: %@";
-"液态玻璃助手" = "Trợ lý Liquid Glass";
+"liquid_tweaker" = "liquid_tweaker";
 "一键开启微信、QQ 等液态玻璃界面" = "Bật giao diện Liquid Glass cho WeChat, QQ và nhiều ứng dụng khác chỉ với một chạm";
 "重新检测" = "Quét lại";
 "微信" = "WeChat";

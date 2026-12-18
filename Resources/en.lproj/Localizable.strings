@@ -24,7 +24,7 @@
 "关闭失败" = "Failed to disable";
 "已关闭。请彻底退出微信，再重新打开。" = "Disabled. Completely quit WeChat, then reopen it.";
 "系统：%@" = "System: %@";
-"液态玻璃助手" = "Liquid Glass Helper";
+"liquid_tweaker" = "liquid_tweaker";
 "一键开启微信、QQ 等液态玻璃界面" = "Turn on Liquid Glass for WeChat, QQ and more in one tap";
 "重新检测" = "Rescan";
 "微信" = "WeChat";
