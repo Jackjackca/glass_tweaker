@@ -385,12 +385,10 @@ struct ContentView: View {
     private func extraIconAsset(_ id: String) -> String {
         switch id {
         case "taobao": return "AppIconTaobao"
-        case "twitter": return "AppIconX"
         case "weibo": return "AppIconWeibo"
         case "xhs": return "AppIconXHS"
         case "bili": return "AppIconBili"
         case "dp": return "AppIconDP"
-        case "tiktok": return "AppIconTikTok"
         default: return "AppIconBrand"
         }
     }
@@ -487,7 +485,7 @@ struct ContentView: View {
                 refreshButton
             }
 
-            stepRow(number: 1, title: L("彻底退出要修改的应用"), detail: L("上滑清除微信、QQ、淘宝、X、微博或小红书的后台，确保它没有在运行"))
+            stepRow(number: 1, title: L("彻底退出要修改的应用"), detail: L("上滑清除微信、QQ、淘宝、微博或小红书的后台，确保它没有在运行"))
             stepRow(number: 2, title: L("打开对应开关"), detail: L("工具会自动写入或还原对应应用的配置（多账号可分别切换）"))
             stepRow(number: 3, title: L("重新打开应用"), detail: L("微信/QQ/微博查看底栏，其他应用查看对应页面的液态玻璃效果"))
 
@@ -505,20 +503,26 @@ struct ContentView: View {
         Button {
             Task { await model.bootstrap(force: true) }
         } label: {
-            Group {
+            HStack(spacing: 6) {
                 if model.busy && model.phase != .ready {
                     ProgressView()
+                        .controlSize(.small)
                 } else {
                     Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 12, weight: .semibold))
                 }
+                Text(L("重载缓存"))
+                    .font(.subheadline.weight(.medium))
+                    .lineLimit(1)
             }
-            .frame(width: 38, height: 38)
-            .background(Color(.tertiarySystemFill), in: Circle())
-            .overlay(Circle().stroke(Color.primary.opacity(0.06), lineWidth: 1))
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(Color(.tertiarySystemFill), in: Capsule())
+            .overlay(Capsule().stroke(Color.primary.opacity(0.06), lineWidth: 1))
         }
+        .buttonStyle(.plain)
         .disabled(model.busy)
-        .accessibilityLabel(L("重新检测"))
     }
 
     private func stepRow(number: Int, title: String, detail: String) -> some View {
@@ -567,13 +571,18 @@ struct ContentView: View {
         .padding(.horizontal, 4)
     }
 
-    // MARK: - 底部：版本信息
+    // MARK: - 底部：版权与版本
 
     private var footer: some View {
-        Text(L("版本 %@", appVersion))
-            .font(.caption2)
-            .foregroundStyle(.tertiary)
-            .padding(.top, 4)
+        VStack(spacing: 3) {
+            Text("Copyright © 2026 zhosix")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
+            Text(L("版本 %@", appVersion))
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.top, 4)
     }
 
     private var appVersion: String {
