@@ -14,7 +14,10 @@ struct ContentView: View {
 
                 ScrollView {
                     VStack(spacing: 16) {
-                        header
+                        if model.phase == .ready || model.switchLoaded || model.qq.loaded {
+                            instructionsCard
+                        }
+
                         statusCard
                         qqCard
                         if !model.extraApps.isEmpty {
@@ -27,10 +30,6 @@ struct ContentView: View {
 
                         if let message = model.errorMessage {
                             errorCard(message)
-                        }
-
-                        if model.phase == .ready || model.switchLoaded || model.qq.loaded {
-                            instructionsCard
                         }
 
                         if model.phase == .failed || model.errorMessage != nil {
@@ -63,51 +62,6 @@ struct ContentView: View {
                 }
             }
         }
-    }
-
-    // MARK: - 顶部标题
-
-    private var header: some View {
-        HStack(spacing: 14) {
-            Image("AppIconBrand")
-                .resizable()
-                .interpolation(.high)
-                .scaledToFill()
-                .frame(width: 58, height: 58)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .shadow(color: Color.blue.opacity(0.22), radius: 9, y: 4)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(L("liquid_tweaker"))
-                    .font(.system(size: 25, weight: .bold, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Text(L("一键开启微信、QQ 等液态玻璃界面"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-
-            Spacer(minLength: 8)
-
-            Button {
-                Task { await model.bootstrap(force: true) }
-            } label: {
-                Group {
-                    if model.busy && model.phase != .ready {
-                        ProgressView()
-                    } else {
-                        Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 15, weight: .semibold))
-                    }
-                }
-                .frame(width: 38, height: 38)
-                .background(Color(.secondarySystemGroupedBackground), in: Circle())
-                .overlay(Circle().stroke(Color.primary.opacity(0.06), lineWidth: 1))
-            }
-            .disabled(model.busy)
-            .accessibilityLabel(L("重新检测"))
-        }
-        .padding(.top, 4)
     }
 
     // MARK: - 主开关卡片
@@ -526,8 +480,12 @@ struct ContentView: View {
 
     private var instructionsCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(L("使用方法"))
-                .font(.headline)
+            HStack {
+                Text(L("使用方法"))
+                    .font(.headline)
+                Spacer(minLength: 8)
+                refreshButton
+            }
 
             stepRow(number: 1, title: L("彻底退出要修改的应用"), detail: L("上滑清除微信、QQ、淘宝、X、微博或小红书的后台，确保它没有在运行"))
             stepRow(number: 2, title: L("打开对应开关"), detail: L("工具会自动写入或还原对应应用的配置（多账号可分别切换）"))
@@ -541,6 +499,26 @@ struct ContentView: View {
         }
         .padding(18)
         .background(cardBackground)
+    }
+
+    private var refreshButton: some View {
+        Button {
+            Task { await model.bootstrap(force: true) }
+        } label: {
+            Group {
+                if model.busy && model.phase != .ready {
+                    ProgressView()
+                } else {
+                    Image(systemName: "arrow.clockwise")
+                        .font(.system(size: 15, weight: .semibold))
+                }
+            }
+            .frame(width: 38, height: 38)
+            .background(Color(.tertiarySystemFill), in: Circle())
+            .overlay(Circle().stroke(Color.primary.opacity(0.06), lineWidth: 1))
+        }
+        .disabled(model.busy)
+        .accessibilityLabel(L("重新检测"))
     }
 
     private func stepRow(number: Int, title: String, detail: String) -> some View {
@@ -589,120 +567,17 @@ struct ContentView: View {
         .padding(.horizontal, 4)
     }
 
-    // MARK: - 底部：交流群与署名
+    // MARK: - 底部：版本信息
 
     private var footer: some View {
-        VStack(spacing: 14) {
-            VStack(spacing: 0) {
-                Button {
-                    openLink(
-                        primary: "mqqapi://card/show_pslcard?src_type=internal&version=1&uin=1045595997&card_type=group&source=qrcode",
-                        fallback: "https://qun.qq.com/universal-share/share?ac=1&authKey=68WjRxihKNF6h0Tiy3YRf38laumuG2iWqSZrljs%2FDKwlbXh3VdjMIr8sh6Q265Cx&busi_data=eyJncm91cENvZGUiOiIxMDQ1NTk1OTk3IiwidG9rZW4iOiIzR09ZT2t5OUNha2NUN1J3OUNTalBxaUJ2ZU13NW9QakNidDJRRWdRZnp5VmxidzBuWGNxRUpIUFN6QUR2MVVtIiwidWluIjoiOTE3NjM5OTUwIn0%3D&data=OaVYdY30H8XnRS8e4AAQ-WCIXe6GHpc23EtL1risW5EbjS003_o-Qvx90Ldgqm9eRgi1DVQ247bltYfuoLXR1A&svctype=4&tempid=h5_group_info"
-                    )
-                } label: {
-                    communityRow(
-                        asset: "AppIconQQ",
-                        title: L("QQ 群"),
-                        value: "1045595997"
-                    )
-                }
-                .buttonStyle(.plain)
-
-                Divider()
-                    .padding(.leading, 62)
-
-                Button {
-                    openLink(
-                        primary: "tg://resolve?domain=sidekitezhosix",
-                        fallback: "https://t.me/sidekitezhosix"
-                    )
-                } label: {
-                    communityRow(
-                        asset: "LogoTelegram",
-                        title: L("Telegram 群"),
-                        value: "@sidekitezhosix"
-                    )
-                }
-                .buttonStyle(.plain)
-
-                Divider()
-                    .padding(.leading, 62)
-
-                Button {
-                    openLink(
-                        primary: "https://github.com/zhosix/LiquidGlassHelper",
-                        fallback: "https://github.com/zhosix/LiquidGlassHelper"
-                    )
-                } label: {
-                    communityRow(
-                        asset: "LogoGitHub",
-                        title: "GitHub",
-                        value: "zhosix/LiquidGlassHelper"
-                    )
-                }
-                .buttonStyle(.plain)
-            }
-            .background(cardBackground)
-
-            VStack(spacing: 3) {
-                Text("Copyright © 2026 zhosix")
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(.secondary)
-                Text(L("版本 %@", appVersion))
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-            }
-        }
-        .padding(.top, 4)
+        Text(L("版本 %@", appVersion))
+            .font(.caption2)
+            .foregroundStyle(.tertiary)
+            .padding(.top, 4)
     }
 
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
-    }
-
-    private func communityRow(asset: String, title: String, value: String) -> some View {
-        HStack(spacing: 12) {
-            Image(asset)
-                .resizable()
-                .interpolation(.high)
-                .scaledToFill()
-                .frame(width: 34, height: 34)
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-
-            Text(title)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.primary)
-
-            Spacer(minLength: 8)
-
-            Text(value)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-
-            Image(systemName: "arrow.up.right")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.tertiary)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 13)
-        .contentShape(Rectangle())
-    }
-
-    private func openLink(primary: String, fallback: String) {
-        let fallbackURL = URL(string: fallback)
-        guard let primaryURL = URL(string: primary) else {
-            if let fallbackURL { UIApplication.shared.open(fallbackURL) }
-            return
-        }
-        UIApplication.shared.open(primaryURL, options: [:]) { success in
-            if !success, let fallbackURL {
-                DispatchQueue.main.async {
-                    UIApplication.shared.open(fallbackURL)
-                }
-            }
-        }
     }
 
     // MARK: - 样式辅助

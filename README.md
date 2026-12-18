@@ -1,6 +1,6 @@
 简体中文 | [English](#english)
 
-# liquid_tweaker 1.0.3（LiquidGlassHelper）
+# liquid_tweaker 2.0.6（LiquidGlassHelper）
 
 在非 iPhone Duo 的直板机上，用数据层方式打开微信、QQ、X、微博、淘宝、小红书、哔哩哔哩、大众点评、TikTok 的液态玻璃界面。不注入、不重签、不越狱，只改应用本地的实验/灰度配置。
 
