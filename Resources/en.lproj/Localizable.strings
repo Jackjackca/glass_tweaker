@@ -54,6 +54,7 @@
 "QQ 群" = "QQ group";
 "Telegram 群" = "Telegram group";
 "版本 %@" = "Version %@";
+"版本" = "Version";
 "正在检测…" = "Checking…";
 "需要选择访问文件夹" = "Folder access needed";
 "暂时不可用" = "Temporarily unavailable";
