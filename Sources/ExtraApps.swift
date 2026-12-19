@@ -1,6 +1,6 @@
 //
 //  ExtraApps.swift
-//  第三方应用的液态玻璃本地配置开关：淘宝、微博、小红书、哔哩哔哩、大众点评。
+//  第三方应用的液态玻璃本地配置开关：哔哩哔哩、小红书、微博、淘宝。
 //  部分格式处理参考 GPL-3.0 的 QQGlassHelper / WBDuoGlass / XHSDuoGlass / GlassHelper-Rebuilt。
 //
 
@@ -11,29 +11,26 @@ import Darwin
 #endif
 
 enum ExtraAppID: String, CaseIterable {
-    case taobao
-    case weibo
-    case xhs
     case bili
-    case dp
+    case xhs
+    case weibo
+    case taobao
 
     var displayName: String {
         switch self {
-        case .taobao: return L("淘宝")
-        case .weibo: return L("微博")
-        case .xhs: return L("小红书")
         case .bili: return L("哔哩哔哩")
-        case .dp: return L("大众点评")
+        case .xhs: return L("小红书")
+        case .weibo: return L("微博")
+        case .taobao: return L("淘宝")
         }
     }
 
     var symbolName: String {
         switch self {
-        case .taobao: return "bag.fill"
-        case .weibo: return "eye.fill"
-        case .xhs: return "book.fill"
         case .bili: return "play.rectangle.fill"
-        case .dp: return "fork.knife"
+        case .xhs: return "book.fill"
+        case .weibo: return "eye.fill"
+        case .taobao: return "bag.fill"
         }
     }
 }
@@ -148,11 +145,10 @@ enum ExtraAppsStore {
 
     private static func probe(_ app: ExtraAppID) -> ProbeResult {
         switch app {
+        case .bili: return biliProbe()
+        case .xhs: return xhsProbe()
         case .weibo: return weiboProbe()
         case .taobao: return taobaoProbe()
-        case .xhs: return xhsProbe()
-        case .bili: return biliProbe()
-        case .dp: return dpProbe()
         }
     }
 
@@ -162,24 +158,21 @@ enum ExtraAppsStore {
         }
         do {
             switch app {
-            case .weibo:
-                try weiboApply(enabled)
-                return (true, enabled ? L("微博已开启。请彻底退出微博，再重新打开。") : L("微博已关闭。请彻底退出微博，再重新打开。"))
-            case .taobao:
-                try taobaoApply(enabled)
-                return (true, enabled ? L("淘宝已开启。请彻底退出淘宝，再重新打开。") : L("淘宝已关闭。请彻底退出淘宝，再重新打开。"))
+            case .bili:
+                try biliApply(enabled)
+                return (true, enabled ? L("哔哩哔哩已开启。请彻底退出哔哩哔哩，再重新打开。") : L("哔哩哔哩已关闭。请彻底退出哔哩哔哩，再重新打开。"))
             case .xhs:
                 guard xhsCanApply() else {
                     return (false, L("小红书液态玻璃要求 iOS 27.1 及以上。"))
                 }
                 try xhsApply(enabled)
                 return (true, enabled ? L("小红书已开启。请彻底退出小红书，再重新打开。") : L("小红书已关闭。请彻底退出小红书，再重新打开。"))
-            case .bili:
-                try biliApply(enabled)
-                return (true, enabled ? L("哔哩哔哩已开启。请彻底退出哔哩哔哩，再重新打开。") : L("哔哩哔哩已关闭。请彻底退出哔哩哔哩，再重新打开。"))
-            case .dp:
-                try dpApply(enabled)
-                return (true, enabled ? L("大众点评已开启。请彻底退出大众点评，再重新打开。") : L("大众点评已关闭。请彻底退出大众点评，再重新打开。"))
+            case .weibo:
+                try weiboApply(enabled)
+                return (true, enabled ? L("微博已开启。请彻底退出微博，再重新打开。") : L("微博已关闭。请彻底退出微博，再重新打开。"))
+            case .taobao:
+                try taobaoApply(enabled)
+                return (true, enabled ? L("淘宝已开启。请彻底退出淘宝，再重新打开。") : L("淘宝已关闭。请彻底退出淘宝，再重新打开。"))
             }
         } catch {
             return (false, error.localizedDescription)

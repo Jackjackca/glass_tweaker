@@ -24,7 +24,7 @@
 "关闭失败" = "Failed to disable";
 "已关闭。请彻底退出微信，再重新打开。" = "Disabled. Completely quit WeChat, then reopen it.";
 "系统：%@" = "System: %@";
-"glass tweaker" = "glass tweaker";
+"Glass Tweaker" = "Glass Tweaker";
 "一键开启微信、QQ 等液态玻璃界面" = "Turn on Liquid Glass for WeChat, QQ and more in one tap";
 "重新检测" = "Rescan";
 "重载缓存" = "Reload cache";
@@ -56,6 +56,11 @@
 "版本 %@" = "Version %@";
 "版本" = "Version";
 "永远开心" = "Stay happy forever";
+"环境状态" = "Environment";
+"正在检测环境…" = "Checking environment…";
+"当前环境可修改" = "This environment can be modified";
+"当前环境不可修改" = "This environment cannot be modified";
+"QQ 账号（%@）" = "QQ account (%@)";
 "正在检测…" = "Checking…";
 "需要选择访问文件夹" = "Folder access needed";
 "暂时不可用" = "Temporarily unavailable";

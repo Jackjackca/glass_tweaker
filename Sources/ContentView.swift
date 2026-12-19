@@ -9,19 +9,20 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
+                statusSection
+                toolsSection
                 errorSection
                 carrierSection
                 wechatSection
                 qqSection
                 extraAppsSection
-                toolsSection
                 aboutSection
             }
             .listStyle(.insetGrouped)
             .refreshable {
                 await model.bootstrap(force: true)
             }
-            .navigationTitle("glass tweaker")
+            .navigationTitle("Glass Tweaker")
             .fileImporter(
                 isPresented: $showFolderPicker,
                 allowedContentTypes: [.folder],
@@ -36,6 +37,32 @@ struct ContentView: View {
                     await model.bootstrap()
                 }
             }
+        }
+    }
+
+    // MARK: - 环境状态
+
+    private var statusSection: some View {
+        Section {
+            HStack(spacing: 12) {
+                Image(systemName: environmentSymbol)
+                    .font(.title2)
+                    .foregroundStyle(environmentColor)
+                    .frame(width: 32)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(environmentTitle)
+                        .font(.headline)
+                    if !environmentSubtitle.isEmpty {
+                        Text(environmentSubtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .padding(.vertical, 2)
+        } header: {
+            Text(L("环境状态"))
         }
     }
 
@@ -196,23 +223,25 @@ struct ContentView: View {
 
             if model.qq.available && !model.qq.selectedAccount.isEmpty {
                 if model.qq.accounts.count > 1 {
-                    Picker(L("QQ 账号"), selection: Binding(
+                    Picker(selection: Binding(
                         get: { model.qq.selectedAccount },
                         set: { newValue in
                             Task { await model.selectQQAccount(newValue) }
                         }
                     )) {
                         ForEach(model.qq.accounts) { account in
-                            Text(qqMenuTitle(for: account))
+                            Text(account.uin)
                                 .tag(account.uin)
                         }
+                    } label: {
+                        Text(qqAccountLabel)
                     }
                     .pickerStyle(.menu)
                 } else {
                     LabeledContent {
-                        Text(qqAccountTitle)
+                        Text(model.qq.selectedAccount)
                     } label: {
-                        Text(L("QQ 账号"))
+                        Text(qqAccountLabel)
                     }
                 }
             }
@@ -332,11 +361,10 @@ struct ContentView: View {
 
     private func extraIconAsset(_ id: String) -> String {
         switch id {
-        case "taobao": return "AppIconTaobao"
-        case "weibo": return "AppIconWeibo"
-        case "xhs": return "AppIconXHS"
         case "bili": return "AppIconBili"
-        case "dp": return "AppIconDP"
+        case "xhs": return "AppIconXHS"
+        case "weibo": return "AppIconWeibo"
+        case "taobao": return "AppIconTaobao"
         default: return "AppIconBrand"
         }
     }
@@ -384,7 +412,9 @@ struct ContentView: View {
                 Text(L("版本"))
             }
         } footer: {
-            Text(L("永远开心"))
+            Text(L("永远开心") + "❤️")
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
         }
     }
 
@@ -393,6 +423,54 @@ struct ContentView: View {
     }
 
     // MARK: - 状态辅助
+
+    private var environmentTitle: String {
+        switch model.phase {
+        case .checking:
+            return L("正在检测环境…")
+        case .ready:
+            return L("当前环境可修改")
+        case .needsCarrier, .failed:
+            return L("当前环境不可修改")
+        }
+    }
+
+    private var environmentSubtitle: String {
+        switch model.phase {
+        case .checking, .ready:
+            return ""
+        case .needsCarrier:
+            return L("需要选择访问文件夹")
+        case .failed:
+            return L("暂时不可用")
+        }
+    }
+
+    private var environmentSymbol: String {
+        switch model.phase {
+        case .checking:
+            return "hourglass"
+        case .ready:
+            return "checkmark.seal.fill"
+        case .needsCarrier:
+            return "folder.badge.plus"
+        case .failed:
+            return "xmark.octagon.fill"
+        }
+    }
+
+    private var environmentColor: Color {
+        switch model.phase {
+        case .checking:
+            return .secondary
+        case .ready:
+            return .green
+        case .needsCarrier:
+            return .orange
+        case .failed:
+            return .red
+        }
+    }
 
     private var statusText: String {
         switch model.phase {
@@ -433,18 +511,11 @@ struct ContentView: View {
         return app.enabled ? .green : .secondary
     }
 
-    private var qqAccountTitle: String {
-        if let info = model.qqAccountInfo(for: model.qq.selectedAccount) {
-            return info.label
+    private var qqAccountLabel: String {
+        if let info = model.qqAccountInfo(for: model.qq.selectedAccount), !info.nickname.isEmpty {
+            return L("QQ 账号（%@）", info.nickname)
         }
-        return model.qq.selectedAccount
-    }
-
-    private func qqMenuTitle(for account: AppModel.QQAccount) -> String {
-        if !account.nickname.isEmpty && account.nickname != account.uin {
-            return "\(account.nickname)（\(account.uin)）"
-        }
-        return account.label
+        return L("QQ 账号")
     }
 
     private func menuTitle(for account: AppModel.AccountInfo) -> String {
@@ -464,9 +535,7 @@ private struct GuideView: View {
                 stepRow(number: 1, title: L("彻底退出要修改的应用"), detail: L("上滑清除微信、QQ、淘宝、微博或小红书的后台，确保它没有在运行"))
                 stepRow(number: 2, title: L("打开对应开关"), detail: L("工具会自动写入或还原对应应用的配置（多账号可分别切换）"))
                 stepRow(number: 3, title: L("重新打开应用"), detail: L("微信/QQ/微博查看底栏，其他应用查看对应页面的液态玻璃效果"))
-            }
-
-            Section {
+            } footer: {
                 Text(L("仅修改应用本地实验/灰度配置，不会修改安装包。QQ 需标准模式与默认主题；小红书需 iOS 27.1 及以上；部分应用需保持最新版本并在退出后生效。"))
                     .font(.footnote)
                     .foregroundStyle(.secondary)

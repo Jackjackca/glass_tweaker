@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Package GlassTweaker (glass tweaker) IPAs:
+# Package GlassTweaker (Glass Tweaker) IPAs:
 #   1. <名称>-<ver>.ipa             ad-hoc signed, for AltStore / SideStore / Impactor / Sideloadly / LiveContainer
 #   2. <名称>-<ver>-TrollStore.tipa ad-hoc signed with application-identifier, for TrollStore / TrollStore Lite
 #   3. <名称>-<ver>-signed.ipa      optional, copy of an Apple Development / Distribution signed .app
@@ -16,7 +16,7 @@ ENTITLEMENTS="$ROOT/tools/entitlements-trollstore.plist"
 APP_NAME=$(basename "$UNSIGNED_APP")
 VERSION=$(plutil -extract CFBundleShortVersionString raw -o - "$UNSIGNED_APP/Info.plist")
 DISPLAY_NAME=$(plutil -extract CFBundleDisplayName raw -o - "$UNSIGNED_APP/Info.plist")
-SAFE_NAME="${DISPLAY_NAME// /-}"
+SAFE_NAME="${DISPLAY_NAME// /}"
 OUT_BASE="$SAFE_NAME-$VERSION"
 mkdir -p "$OUT_DIR"
 OUT_DIR=$(cd "$OUT_DIR" && pwd)
